@@ -44,12 +44,25 @@ export const getFullCompanyFromUser = () => {
 
 /** GET base api url in localStorage */
 export const getCustomBaseAPi = () => {
-  const storeJson = localStorage.getItem('authStore') ?? '';
-  const store = storeJson ? JSON.parse(storeJson) : {};
+  const baseApi = localStorage.getItem('baseApi') || '';
+  if (!baseApi) return '';
 
-  return store?.state?.userData?.accessRole === 'admin'
-    ? localStorage.getItem('baseApi') || ''
-    : '';
+  try {
+    const globalStore = JSON.parse(localStorage.getItem('globalStore') ?? '{}');
+    const accessRole = globalStore?.user?.access_role;
+    if (accessRole === 'admin') return baseApi;
+  } catch {
+    // ignore malformed store
+  }
+
+  try {
+    const authStore = JSON.parse(localStorage.getItem('authStore') ?? '{}');
+    if (authStore?.state?.userData?.accessRole === 'admin') return baseApi;
+  } catch {
+    // ignore malformed store
+  }
+
+  return '';
 };
 
 /** SET baseApi in localStorage */

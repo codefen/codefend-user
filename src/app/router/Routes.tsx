@@ -31,7 +31,6 @@ import {
   IssuesPanel,
   IssuesUpdate,
 } from '../views/pages/panel/layouts/issues';
-import InxPanel from '../views/pages/panel/layouts/inx/InxPanel';
 import { PasswordRecovery } from '../views/pages/auth/newLayouts/NewPasswordRecovery/PasswordRecoveryPage';
 import { TermsAndCondition } from '../views/pages/help-center/TermsAndCondition';
 import { HelpCenter } from '../views/pages/help-center/HelpCenter';
@@ -73,7 +72,7 @@ export const AppRouter = () => {
     else if (path === '/issues') title = 'Codefend: issues/index';
     else if (/^\/issues\/[0-9]+$/.test(path)) title = 'Codefend: issues/view';
     else if (path.startsWith('/ai-surveillance')) title = 'Codefend: ai surveillance';
-    else if (path === '/sns') title = 'Codefend: leaks explorer';
+    else if (path === '/sns' || path === '/inx') title = 'Codefend: leaks explorer';
     else if (path === '/ask-a-hacker') title = 'Codefend: ask a hacker';
     document.title = title;
   }, [location]);
@@ -239,7 +238,7 @@ export const AppRouter = () => {
         // Non-reseller routes
         ...(!isReseller()
           ? [
-              { path: 'inx', element: <InxPanel /> },
+              { path: 'inx', element: <Navigate to="/sns?engine=inx" replace /> },
               { path: 'sns', element: <SnsPanel /> },
             ]
           : []),

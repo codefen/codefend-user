@@ -203,11 +203,26 @@ main.sb {
   }
 
   .left {
+    .dataleak-engine-switch {
+      margin: 0;
+    }
+
+    .left-wrapper {
+      border: 0;
+      height: auto;
+      max-height: none;
+    }
+
+    .intel-results-container {
+      max-height: none;
+    }
+
     .search-bar-container {
       margin: 0 !important;
       padding: 0 !important;
       width: 100%;
     }
+
 
     .mobile-cards {
       display: none;

@@ -1,16 +1,13 @@
-main.issue-detail {
-  padding-inline-end: 0;
-  overflow: hidden;
-
+main.issue-detail,
+main.sb {
   .left {
-    width: 65%;
-
     .left-wrapper {
-      border: 1px solid var(--tertiary-color-100);
       display: flex;
       flex-flow: column nowrap;
-      height: 100%;
-      max-height: calc(100dvh - 75px);
+      width: 100%;
+      gap: var(--panel-soft-gap, 16px);
+
+
 
       .modal {
         min-height: calc(100dvh - 170px);

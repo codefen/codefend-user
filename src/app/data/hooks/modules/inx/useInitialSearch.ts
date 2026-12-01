@@ -34,7 +34,9 @@ export const useInitialSearch = () => {
       .then(({ data }: any) => {
         if (typeof data === 'string') data = JSON.parse(data.trim());
 
-        if (data?.error == '1') throw new Error(APP_MESSAGE_TOAST.API_UNEXPECTED_ERROR);
+        if (data?.error == '1') {
+          throw new Error(data?.info || APP_MESSAGE_TOAST.API_UNEXPECTED_ERROR);
+        }
 
         setSearchData((state: SearchResult) => ({
           ...state,

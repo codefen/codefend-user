@@ -22,7 +22,13 @@ export const useInxReadFile = () => {
       },
     })
       .then(({ data }: any) => {
-        selectedResult.current = data;
+        const fileBody =
+          typeof data?.response === 'string'
+            ? data.response
+            : typeof data === 'string'
+              ? data
+              : '';
+        selectedResult.current = fileBody;
         fileName.current = intel.name;
         fileType.current = intel.bucket;
       })
