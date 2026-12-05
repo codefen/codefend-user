@@ -1,4 +1,4 @@
-import { type FC, useMemo } from 'react';
+import { type FC, useCallback, useMemo, type MutableRefObject } from 'react';
 import type { Device } from '@interfaces/panel.ts';
 import { BugIcon, CredentialIcon, TrashIcon, PlusIcon, MagnifyingGlassIcon } from '@icons';
 import { VirtualizedCardsContainer } from './VirtualizedCardsContainer.tsx';
@@ -39,8 +39,18 @@ interface CardsResourcesWanProps {
  * Separated for cleaner architecture and better performance
  */
 const NetworkCardsContent: FC = () => {
-  const { filtering, actions, masonryLayout, infiniteScroll } =
-    useNetworkResources();
+  const { filtering, actions, masonryLayout, infiniteScroll, layout } = useNetworkResources();
+
+  const setCardsContainerRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      (infiniteScroll.containerRef as MutableRefObject<HTMLDivElement | null>).current = node;
+      (layout.containerRef as MutableRefObject<HTMLDivElement | null>).current = node;
+      if (node) {
+        requestAnimationFrame(() => layout.updateLayout());
+      }
+    },
+    [infiniteScroll.containerRef, layout]
+  );
 
   // Context menu actions with memoization
   const contextMenuActions: ContextMenuAction[] = useMemo(
@@ -107,14 +117,7 @@ const NetworkCardsContent: FC = () => {
         </div>
 
         {/* Cards Container */}
-        <div
-          className="card network-cards-container"
-          ref={infiniteScroll.containerRef}
-          style={{
-            maxHeight: '84vh',
-            overflowY: 'auto',
-            position: 'relative',
-          }}>
+        <div className="network-cards-container" ref={setCardsContainerRef}>
           {filtering.filteredCount > 0 ? (
             <>
               <VirtualizedCardsContainer
@@ -164,7 +167,7 @@ const NetworkCardsContent: FC = () => {
 export const CardsResourcesWan: FC<CardsResourcesWanProps> = ({ isLoading, internalNetwork }) => {
   if (isLoading) {
     return (
-      <div className="card">
+      <div className="network-layout">
         <div className="network-cards-container">
           <div className="loading-message">Loading network resources...</div>
         </div>

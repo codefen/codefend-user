@@ -40,10 +40,7 @@ const createSidebarData = (
           ? [{ title: 'Company Panel', path: '/admin/company', root: isAdmin }]
           : []),
         ...(isAdmin
-          ? [
-              { title: 'Landers Monitor', path: '/admin/landers', root: false },
-              { title: 'Admin Commander', path: '/admin/commander', root: false },
-            ]
+          ? [{ title: 'Landers Monitor', path: '/admin/landers', root: false }]
           : []),
       ],
     },
@@ -75,9 +72,6 @@ const createSidebarData = (
                 path: '/dashboard',
                 root: !isProvider && !isReseller && !isAdmin && isNormalUser,
               },
-              { title: 'Team members', path: '/team-members', root: false },
-              { title: 'Purchases', path: '/orders-payments', root: false },
-              { title: 'User profile', path: '/user-profile', root: false },
             ]
           : []),
       ],

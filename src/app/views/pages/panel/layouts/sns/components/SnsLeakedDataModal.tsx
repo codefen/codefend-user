@@ -3,6 +3,7 @@ import { useUserData } from '#commonUserHooks/useUserData';
 import { apiErrorValidation, companyIdIsNull } from '@/app/constants/validations';
 import { ModalTitleWrapper } from '@modals/index';
 import { useEffect, useState } from 'react';
+import { limitSnsCrackResults } from '@moduleHooks/sns/snsLimits';
 
 interface LeakedInfoTypes {
   title: string;
@@ -67,11 +68,21 @@ export const SnsLeakedDataModal = ({
           return null;
         }
         updateCompany(data?.company);
+        const rawResults = data.response?.results;
+        const results =
+          rawResults && typeof rawResults === 'object'
+            ? Object.fromEntries(
+                Object.entries(rawResults).map(([key, value]) => [
+                  key,
+                  Array.isArray(value) ? limitSnsCrackResults(value) : value,
+                ])
+              )
+            : rawResults;
         const leak = {
           keyword: data.keyword,
           took: data.response?.took,
           size: type !== 'crack' ? data.response?.size : undefined,
-          results: data.response?.results,
+          results,
         };
         return leak;
       });
@@ -131,8 +142,9 @@ export const SnsLeakedDataModal = ({
 
 export const SnsDisplayLeakedData = ({ type, value }: { type: string; value: any }) => {
   if (type === 'crack') {
-    return value.map((item: any) => (
-      <div key={item?.hash} className="item-subgrid-table">
+    const items = limitSnsCrackResults(value);
+    return items.map((item: any, index: number) => (
+      <div key={`${item?.hash ?? 'hash'}-${index}`} className="item-subgrid-table">
         <div className="columns">
           <div className="bolder item-cell">hash</div>
           <div className="item">{item?.hash}</div>

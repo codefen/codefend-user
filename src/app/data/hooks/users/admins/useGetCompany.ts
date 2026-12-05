@@ -4,7 +4,11 @@ import { defaultConfig, genericFetcher } from '@services/swr';
 import { useEffect } from 'react';
 import useSWR from 'swr';
 
-export const useGetCompany = () => {
+interface UseGetCompanyOptions {
+  refreshInterval?: number;
+}
+
+export const useGetCompany = ({ refreshInterval = 0 }: UseGetCompanyOptions = {}) => {
   const { logout } = useUserData();
   const { company, user, companies, session } = useGlobalFastFields([
     'user',
@@ -18,10 +22,10 @@ export const useGetCompany = () => {
     {
       ...defaultConfig,
       fallbackData: { companies: [] },
-      revalidateOnFocus: false,
+      revalidateOnFocus: true,
       revalidateOnMount: true,
-      refreshInterval: 0,
-      dedupingInterval: 60000, // 1 minuto
+      refreshInterval,
+      dedupingInterval: refreshInterval > 0 ? Math.min(refreshInterval, 15_000) : 60_000,
     }
   );
 

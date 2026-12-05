@@ -8,6 +8,12 @@ import { toast } from 'react-toastify';
 import ModalWrapper from '@/app/views/components/modals/modalwrapper/ModalWrapper';
 import * as d3 from 'd3';
 import type { GeoPermissibleObjects } from 'd3-geo';
+import {
+  SNS_INITIAL_VISIBLE_RECORDS,
+  SNS_MAX_CRACK_RESULTS,
+  SNS_VISIBLE_RECORDS_STEP,
+  limitSnsCrackResults,
+} from '@moduleHooks/sns/snsLimits';
 
 interface IntelCardProps {
   intel: IntelData;
@@ -279,6 +285,7 @@ const countryNameToCode = (country: string) => {
 export const IntelCard: FC<IntelCardProps> = ({ intel, onOpenLeakedModal, refetch }) => {
   const [crackStates, setCrackStates] = useState<CrackState>({});
   const [geoStates, setGeoStates] = useState<GeoState>({});
+  const [visibleCount, setVisibleCount] = useState(SNS_INITIAL_VISIBLE_RECORDS);
   const [fetcher] = useFetcher();
   const { getCompany } = useUserData();
   const navigate = useNavigate();
@@ -286,6 +293,15 @@ export const IntelCard: FC<IntelCardProps> = ({ intel, onOpenLeakedModal, refetc
     open: false,
     url: '',
   });
+  const totalRecords = intel?.totalCount ?? intel?.value?.length ?? 0;
+  const visibleRecords = intel?.value?.slice(0, visibleCount) ?? [];
+  const hasMoreVisible = visibleCount < (intel?.value?.length ?? 0);
+
+  useEffect(() => {
+    setVisibleCount(SNS_INITIAL_VISIBLE_RECORDS);
+    setCrackStates({});
+    setGeoStates({});
+  }, [intel?.name, intel?.totalCount, intel?.value?.length]);
 
   // 🚫 CONTROL DE TOASTS DUPLICADOS
   const activeToastsRef = useRef<Set<string>>(new Set());
@@ -725,17 +741,17 @@ export const IntelCard: FC<IntelCardProps> = ({ intel, onOpenLeakedModal, refetc
       const hasResults = results && Object.keys(results).length > 0;
 
       if (hasResults) {
-        // Procesar resultados
+        // Procesar resultados (capped — crack payloads can be huge)
         const processedResults: CrackResult[] = [];
-        Object.entries(results).forEach(([key, value]: [string, any]) => {
-          if (Array.isArray(value)) {
-            value.forEach((item: any) => {
-              processedResults.push({
-                hash: item.hash || '',
-                password: item.password || '',
-                salt: item.salt || '',
-              });
+        Object.entries(results).forEach(([, value]: [string, any]) => {
+          if (!Array.isArray(value)) return;
+          for (const item of value) {
+            processedResults.push({
+              hash: item.hash || '',
+              password: item.password || '',
+              salt: item.salt || '',
             });
+            if (processedResults.length >= SNS_MAX_CRACK_RESULTS) break;
           }
         });
 
@@ -743,7 +759,7 @@ export const IntelCard: FC<IntelCardProps> = ({ intel, onOpenLeakedModal, refetc
           ...prev,
           [stateKey]: {
             isLoading: false,
-            results: processedResults,
+            results: limitSnsCrackResults(processedResults),
             error: null,
           },
         }));
@@ -1153,7 +1169,7 @@ export const IntelCard: FC<IntelCardProps> = ({ intel, onOpenLeakedModal, refetc
         </div>
       </div>
       <div className="info">
-        {intel?.value.map((subIntel, subIndex) => {
+        {visibleRecords.map((subIntel, subIndex) => {
           // Excluir el campo Db/db del renderizado de los campos
           const entries = Object.entries(subIntel).filter(([key]) => key.toLowerCase() !== 'db');
           return (
@@ -1231,6 +1247,28 @@ export const IntelCard: FC<IntelCardProps> = ({ intel, onOpenLeakedModal, refetc
             </div>
           );
         })}
+        {(hasMoreVisible || totalRecords > (intel?.value?.length ?? 0)) && (
+          <div className="sns-records-limit">
+            {hasMoreVisible ? (
+              <button
+                type="button"
+                className="crack-btn"
+                onClick={() =>
+                  setVisibleCount(count =>
+                    Math.min(count + SNS_VISIBLE_RECORDS_STEP, intel.value.length)
+                  )
+                }>
+                Show more records ({intel.value.length - visibleCount} loaded)
+              </button>
+            ) : null}
+            {totalRecords > (intel?.value?.length ?? 0) ? (
+              <p className="sns-records-limit-note">
+                Showing {intel.value.length} of {totalRecords} records from this leak (capped to
+                protect the browser).
+              </p>
+            ) : null}
+          </div>
+        )}
       </div>
       {/* Modal para confirmación de links externos */}
       {externalModal.open && (

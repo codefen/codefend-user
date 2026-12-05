@@ -1,12 +1,13 @@
-import { type FC, useState, useEffect } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { useIntersectionObserver } from 'usehooks-ts';
 
 import { formatDateTimeFormat, useIntelPreview } from '../../../../../../data';
+import { formatInxBytes } from '@moduleHooks/inx/inxLimits';
 import { InxPreviousContentData } from './InxPreviousContentData';
 
 interface InxPreviewIntelDataProps {
   intel: any;
-  readFile: (intel: any) => void;
+  readFile: (intel: any, previewText?: string) => void;
   moreResults: (id?: string, more?: boolean) => Promise<void>;
   companyID: string;
   index: number;
@@ -24,35 +25,39 @@ export const InxPreviewIntelData: FC<InxPreviewIntelDataProps> = ({
   maxPage,
 }) => {
   const { isIntersecting, ref } = useIntersectionObserver({
-    threshold: 0.5,
+    threshold: 0.35,
   });
-  const { intelPreview, isLoadingPreview, refetchPreview, cancelRequest } = useIntelPreview();
-  const [previewReq, setPreviewReq] = useState<boolean>(false);
+  const { intelPreview, isLoadingPreview, refetchPreview } = useIntelPreview();
+  const [previewReq, setPreviewReq] = useState(false);
+  const storageId = String(intel?.storageid || '');
+  const bucket = String(intel?.bucket || '');
 
   useEffect(() => {
-    //Try to run every time the html appears or exits the screen
-    if (isIntersecting && !previewReq) {
-      const params = {
-        sid: intel.storageid,
-        bid: intel.bucket,
-        mid: intel.type,
-      };
+    if (!isIntersecting || previewReq || !storageId || !bucket) return;
 
-      refetchPreview(params, companyID);
+    const params = {
+      sid: storageId,
+      bid: bucket,
+      mid: String(intel?.type ?? '0'),
+    };
 
-      if (page < maxPage && index === page - 3) {
-        moreResults('', true);
-      }
+    setPreviewReq(true);
+    void refetchPreview(params, companyID);
 
-      //Traffic light so that it only executes the first time it appears on the screen
-      setPreviewReq(true);
+    if (page < maxPage && index === page - 3) {
+      void moreResults('', true);
     }
-    return () => cancelRequest(`p-${intel.storageid}-${intel.simhash}`);
-  }, [isIntersecting]);
+  }, [isIntersecting, previewReq, storageId, bucket, companyID, intel?.type, index, page, maxPage]);
 
   const formatDate = formatDateTimeFormat(intel.date);
+  const previewEntry = intelPreview.find(item => item.id === storageId);
+  const loading = isLoadingPreview(storageId) && !previewEntry;
+
   return (
-    <article ref={ref} className="intel-data-card" onClick={() => readFile(intel)}>
+    <article
+      ref={ref}
+      className="intel-data-card"
+      onClick={() => readFile(intel, previewEntry?.preview || '')}>
       <header className="intel-data-header">
         <div className="title-container">
           <h3 className="intel-header-title" title={intel.name}>
@@ -62,6 +67,7 @@ export const InxPreviewIntelData: FC<InxPreviewIntelDataProps> = ({
         <div className="secondary-title">
           <h4 className="intel-header-title intel-secondary-title">{intel.bucket}</h4>
           <span className="intel-header-text" title={formatDate}>
+            {formatInxBytes(intel?.size) ? `${formatInxBytes(intel.size)} · ` : ''}
             {formatDate}
           </span>
         </div>
@@ -69,9 +75,9 @@ export const InxPreviewIntelData: FC<InxPreviewIntelDataProps> = ({
 
       <section className="intel-data-content">
         <InxPreviousContentData
-          loading={isLoadingPreview}
+          loading={loading}
           preview={intelPreview}
-          storageID={intel.storageid}
+          storageID={storageId}
         />
       </section>
     </article>

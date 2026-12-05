@@ -20,8 +20,12 @@ interface PanelData {
   totalRecordsDeleted: number;
 }
 
-const CompanyIndexView: FC = () => {
-  const { data, company, isLoading } = useGetCompany();
+interface CompanyIndexViewProps {
+  limit?: number;
+}
+
+const CompanyIndexView: FC<CompanyIndexViewProps> = ({ limit = 10 }) => {
+  const { data, company, isLoading } = useGetCompany({ refreshInterval: 30_000 });
   const { deleteCompany } = useDeleteCompany();
   const {
     selectedApp,
@@ -96,7 +100,11 @@ const CompanyIndexView: FC = () => {
     }
   };
 
-  const processedData = useMemo(() => data.map((c: any) => ({ ...c, id_num: parseInt(c.id) })), [data]);
+  const processedData = useMemo(() => {
+    const mapped = data.map((c: any) => ({ ...c, id_num: parseInt(c.id, 10) || 0 }));
+    const sorted = [...mapped].sort((a, b) => b.id_num - a.id_num);
+    return limit > 0 ? sorted.slice(0, limit) : sorted;
+  }, [data, limit]);
 
   const companiesColumn: ColumnTableV3[] = [
     {
@@ -210,7 +218,7 @@ const CompanyIndexView: FC = () => {
         selected={company.get}
         selectedKey="id"
         className="table-admin"
-        limit={0}
+        limit={limit}
         enableVirtualization={false}
         virtualizationThreshold={9999}
         isNeedSort={true}

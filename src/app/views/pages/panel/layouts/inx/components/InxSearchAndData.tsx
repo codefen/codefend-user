@@ -5,7 +5,7 @@ import { useUserData } from '#commonUserHooks/useUserData';
 import InxFullPreviewModal from '@modals/InxFullPreview/InxFullPreviewModal';
 import { useInitialSearch, useIntelSearch, useInxReadFile } from '@moduleHooks/inx';
 import Show from '@/app/views/components/Show/Show';
-import { PageLoader, PageLoaderOverlay } from '@/app/views/components/loaders/Loader';
+import { PageLoader } from '@/app/views/components/loaders/Loader';
 import EmptyCard from '@/app/views/components/EmptyCard/EmptyCard';
 
 interface InxSearchAndDataProps {
@@ -21,7 +21,22 @@ export const InxSearchAndData: FC<InxSearchAndDataProps> = props => {
 
   const { intelData, refetchIntelData, setIntelData } = useIntelSearch();
 
-  const { fullDataLoading, selectedResult, fileName, fileType, readFile } = useInxReadFile();
+  const {
+    lines,
+    loading,
+    error,
+    hasMore,
+    capped,
+    fileName,
+    fileType,
+    fileBytes,
+    loadedBytes,
+    readMode,
+    note,
+    readFile,
+    loadMore,
+    retry,
+  } = useInxReadFile();
 
   const procSearch = (term: string) => {
     setIntelData([]);
@@ -54,10 +69,8 @@ export const InxSearchAndData: FC<InxSearchAndDataProps> = props => {
     });
   };
 
-  const procReadFile = (intel: any) => {
-    if (!selectedResult.current || (selectedResult.current && fileName.current !== intel.name)) {
-      readFile(intel, companyID);
-    }
+  const procReadFile = (intel: any, previewText = '') => {
+    readFile(intel, companyID, previewText, getData().search || '');
     setViewPreviewModal(true);
   };
 
@@ -68,10 +81,20 @@ export const InxSearchAndData: FC<InxSearchAndDataProps> = props => {
       <InxFullPreviewModal
         close={closePreviewModal}
         open={viewPreviewModal}
-        results={selectedResult.current}
-        fileName={fileName.current}
-        fileType={fileType.current}
+        lines={lines}
+        fileName={fileName}
+        fileType={fileType}
         search={getData().search}
+        loading={loading}
+        error={error}
+        hasMore={hasMore}
+        capped={capped}
+        fileBytes={fileBytes}
+        loadedBytes={loadedBytes}
+        readMode={readMode}
+        note={note}
+        onNeedMore={loadMore}
+        onRetry={retry}
       />
 
       <InxSearchBar searchFn={procSearch} initSearch={''} />
@@ -102,9 +125,6 @@ export const InxSearchAndData: FC<InxSearchAndDataProps> = props => {
             </Show>
           </div>
         </>
-      </Show>
-      <Show when={fullDataLoading}>
-        <PageLoaderOverlay />
       </Show>
     </div>
   );

@@ -23,7 +23,6 @@ import {
   SnsPanel,
 } from '../views/pages';
 import AdminLanders from '../views/pages/panel/layouts/admin/layouts/AdminLanders';
-import AdminCommander from '../views/pages/panel/layouts/admin/layouts/AdminCommander';
 import { PanelPage } from '../views/pages/panel/PanelPage';
 import {
   IssuePage,
@@ -42,10 +41,8 @@ import { ScansPage } from '@/app/views/pages/panel/layouts/scans/ScansPage';
 import { NewAuthPage } from '@/app/views/pages/auth/NewAuthPage';
 import { NewSignupForm } from '@/app/views/pages/auth/newLayouts/NewSignupForm/NewSignupForm';
 import { NewSigninForm } from '@/app/views/pages/auth/newLayouts/NewSigninForm/NewSigninForm';
-import { TeamMembersPage } from '@/app/views/pages/panel/layouts/team-members/TeamMembersPage';
-import { UserProfilePage } from '@/app/views/pages/panel/layouts/user-profile/UserProfile';
+import { CompanyPage } from '@/app/views/pages/panel/layouts/company/CompanyPage';
 import { NewSignupInvitation } from '@/app/views/pages/auth/newLayouts/NewSignupInvitation/NewSignupInvitation';
-import { OrdersPaymentsPage } from '@/app/views/pages/panel/layouts/orders-payments/OrdersPaymentsPage';
 import { OnboardingPage } from '@/app/views/pages/auth/onboarding/OnboardingPage';
 import TestGoogleContacts from '@/app/views/pages/TestGoogleContacts';
 import TestGoogleRegistration from '@/app/views/pages/TestGoogleRegistration';
@@ -63,9 +60,8 @@ export const AppRouter = () => {
     const path = location.pathname;
     let title = 'Codefend';
     if (path === '/dashboard') title = 'Codefend: dashboard';
-    else if (path === '/team-members') title = 'Codefend: members';
-    else if (path === '/user-profile') title = 'Codefend: profile';
-    else if (path === '/orders-payments') title = 'Codefend: orders';
+    else if (path === '/company' || path === '/team-members' || path === '/user-profile' || path === '/orders-payments')
+      title = 'Codefend: company';
     else if (path === '/web') title = 'Codefend: surface/web';
     else if (path === '/network') title = 'Codefend: surface/wan';
     else if (path === '/social') title = 'Codefend: surface/social';
@@ -116,9 +112,8 @@ export const AppRouter = () => {
           children: [
             { index: true, element: <Navigate to="company" replace /> },
             { path: 'company', element: <AdminCompany /> },
-
             { path: 'landers', element: <AdminLanders /> },
-            { path: 'commander', element: <AdminCommander /> },
+            { path: 'commander', element: <Navigate to="/admin/company" replace /> },
           ],
         },
         // Provider routes
@@ -162,34 +157,21 @@ export const AppRouter = () => {
           ),
         },
         {
-          path: 'user-profile',
+          path: 'company',
           element: (
             <ProtectedRoute isAllowed={haveAccessToResources}>
-              <UserProfilePage />
+              <CompanyPage />
             </ProtectedRoute>
           ),
         },
-        {
-          path: 'team-members',
-          element: (
-            <ProtectedRoute isAllowed={haveAccessToResources}>
-              <TeamMembersPage />
-            </ProtectedRoute>
-          ),
-        },
+        { path: 'user-profile', element: <Navigate to="/company" replace /> },
+        { path: 'team-members', element: <Navigate to="/company" replace /> },
+        { path: 'orders-payments', element: <Navigate to="/company" replace /> },
         {
           path: 'ask-a-hacker',
           element: (
             <ProtectedRoute isAllowed={haveAccessToResources}>
               <SupportPanel />
-            </ProtectedRoute>
-          ),
-        },
-        {
-          path: 'orders-payments',
-          element: (
-            <ProtectedRoute isAllowed={haveAccessToResources}>
-              <OrdersPaymentsPage />
             </ProtectedRoute>
           ),
         },

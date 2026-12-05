@@ -1,4 +1,4 @@
-import { SparklesIcon, LanIcon } from '@icons';
+import { DataleakDropIcon, LanIcon, SparklesIcon } from '@icons';
 import { useTheme } from '@/app/views/context/ThemeContext';
 
 export const WelcomeFinishSkeleton = () => {
@@ -105,17 +105,7 @@ export const WelcomeFinishSkeleton = () => {
         <div className="over">
           <div className="card-process-header">
             <div className="card-process-header-title">
-              <img
-                src="/codefend/gota.png"
-                alt="Drop Icon"
-                className="codefend-text-red"
-                style={{
-                  width: '0.8em',
-                  height: 'auto',
-                  objectFit: 'contain',
-                  marginRight: '0.2em',
-                }}
-              />
+              <DataleakDropIcon className="codefend-text-red" width="1.15rem" height="1.15rem" />
               <h3>Darkweb leaks research</h3>
             </div>
             <div className="process-badge">

@@ -16,6 +16,8 @@ export interface IntelData {
     hash?: string;
     regip?: string;
   }>;
+  /** Original record count before client-side truncation. */
+  totalCount?: number;
 }
 
 export type LeakedType = 'crack' | 'geo';

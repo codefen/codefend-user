@@ -64,6 +64,8 @@ export class AxiosHttpService extends HttpService {
     timeout = 40000,
     requestId = 'uniqueRequest',
     requireSession = true,
+    responseType = 'json',
+    onDownloadProgress,
   }: HttpRequestOptions): Promise<T> {
     const insecureStore = localStorage.getItem('a20af8d9') === 'true';
     const hasCredentialFields = Object.keys(body ?? {}).some(key => /password|mfa|token|otp/i.test(key));
@@ -100,6 +102,10 @@ export class AxiosHttpService extends HttpService {
       signal: abortController.signal,
       method: 'POST',
       timeout: timeout,
+      responseType,
+      onDownloadProgress: onDownloadProgress
+        ? event => onDownloadProgress(event.loaded ?? 0, event.total ?? 0)
+        : undefined,
     }).catch((error: any) => handleFetchError(error));
   }
 }

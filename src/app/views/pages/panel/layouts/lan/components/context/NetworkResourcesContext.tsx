@@ -63,14 +63,14 @@ export const useNetworkResources = (): NetworkResourcesContextValue => {
 // Configuration constants
 const CHUNK_SIZE = 300;
 const SCROLL_THRESHOLD = 200;
-const CARD_WIDTH = 350;
+const CARD_WIDTH = 300;
 const CARD_GAP = 16;
 const CONTAINER_PADDING = 32;
 const DISTRIBUTION = 'round-robin';
 const DEBOUNCE_MS = 300;
 const LOAD_DELAY = 100;
 const MIN_COLUMNS = 1;
-const MAX_COLUMNS = 4;
+const MAX_COLUMNS = 3;
 /**
  * Provider component that centralizes all network resources state and logic
  * Follows the compound component pattern for better organization
@@ -93,7 +93,7 @@ export const NetworkResourcesProvider: FC<NetworkResourcesProviderProps> = ({
     gap: CARD_GAP,
     padding: CONTAINER_PADDING,
     minColumns: MIN_COLUMNS,
-    maxColumns: 1,
+    maxColumns: MAX_COLUMNS,
   });
 
   const chunkedRendering = useChunkedRendering({

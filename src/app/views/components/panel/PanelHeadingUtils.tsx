@@ -11,9 +11,9 @@ export const PanelHeadingUtils = () => {
       <button
         type="button"
         className="panel-util-btn"
-        title="User profile"
-        aria-label="User profile"
-        onClick={() => navigate('/user-profile')}>
+        title="Company"
+        aria-label="Company"
+        onClick={() => navigate('/company')}>
         <PeopleIconOutline />
       </button>
     </div>

@@ -110,13 +110,35 @@
   }
 }
 
+body:not(:has(main.auth-pages)) .modal-wrapper:has(.welcome-content-finish),
+body:not(:has(main.auth-pages)) .modal-wrapper:has(.welcome-finish-skeleton) {
+  align-items: stretch;
+  justify-content: flex-end;
+  padding: 0;
+}
+
+body:not(:has(main.auth-pages)) .modal-wrapper .modal.welcome-modal-container:has(.welcome-content-finish),
+body:not(:has(main.auth-pages)) .modal-wrapper .modal.welcome-modal-container:has(.welcome-finish-skeleton) {
+  width: min(760px, 100vw) !important;
+  max-width: none !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  margin: 0 !important;
+  align-self: stretch;
+  border-radius: 0 !important;
+  overflow: hidden;
+}
+
 .welcome-content.welcome-content-finish {
+  overflow-x: hidden;
   overflow-y: auto;
-  max-height: 90dvh;
+  flex: 1 1 auto;
+  max-height: none;
+  height: 100%;
+  min-height: 0;
   gap: 8px;
   padding: 1.5rem;
-  margin-top: 10px;
-  overflow-x: hidden;
+  margin-top: 0;
 
   > img {
     width: 130px;
@@ -215,7 +237,8 @@
     border-color: hsl(240deg 5.9% 90% / 42%);
     border-width: 1px;
     border-style: solid;
-    width: 625px;
+    width: 100%;
+    max-width: none;
     margin-bottom: 0;
     padding: 0.25rem 0;
 
@@ -232,6 +255,14 @@
         display: flex;
         align-items: center;
         gap: 10px;
+        min-width: 0;
+
+        svg {
+          width: 1.15rem;
+          height: 1.15rem;
+          flex: 0 0 1.15rem;
+          overflow: visible;
+        }
 
         h3 {
           font-weight: 600;
@@ -582,12 +613,15 @@
 
 // ===== SKELETON STYLES FOR WELCOME FINISH =====
 .welcome-finish-skeleton {
+  overflow-x: hidden;
   overflow-y: auto;
-  max-height: 90dvh;
+  flex: 1 1 auto;
+  max-height: none;
+  height: 100%;
+  min-height: 0;
   gap: 8px;
   padding: 1.5rem;
-  margin-top: 10px;
-  overflow-x: hidden;
+  margin-top: 0;
 
   > img {
     width: 130px;

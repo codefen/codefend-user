@@ -16,12 +16,12 @@ import { useGetNetworkv2 } from '@resourcesHooks/network/useGetNetworkv2.ts';
 import { DeleteNetworkModal } from '@/app/views/pages/panel/layouts/lan/components/DeleteNetworkModal.tsx';
 import { ServerGeolocationMap } from '@/app/views/components/ServerGeolocationMap/ServerGeolocationMap.tsx';
 import { RESOURCE_CLASS } from '@/app/constants/app-texts.ts';
-import { SimpleSection } from '@/app/views/components/SimpleSection/SimpleSection.tsx';
 import { NetworkOutlineIcon } from '@icons';
 import { useMediaQuery } from 'usehooks-ts';
 import { CardsResourcesWan } from '@/app/views/pages/panel/layouts/lan/components/CardsResourcesWan.optimized.tsx';
 
 const NetworkPage: FC = () => {
+  // Network cards render directly in `.left`, like Dataleaks, without an outer wrapper card.
   const [showScreen] = useShowScreen();
   const isDesktop = useMediaQuery('(min-width: 1230px)');
   const {
@@ -63,17 +63,11 @@ const NetworkPage: FC = () => {
           />
         </div>
 
-        <div className="card">
-          <SimpleSection icon={<NetworkOutlineIcon />}>
-            <div className="content">
-              <CardsResourcesWan
-                isLoading={isLoading}
-                refetchInternalNetwork={refetch}
-                internalNetwork={networks as any}
-              />
-            </div>
-          </SimpleSection>
-        </div>
+        <CardsResourcesWan
+          isLoading={isLoading}
+          refetchInternalNetwork={refetch}
+          internalNetwork={networks as any}
+        />
 
         {/* Global server distribution - se muestra solo en móvil */}
         <div className="mobile-bottom-card">

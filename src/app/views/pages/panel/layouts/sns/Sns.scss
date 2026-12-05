@@ -94,6 +94,22 @@ main.sb {
     }
   }
 
+  .sns-records-limit {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 8px 20px 20px;
+  }
+
+  .sns-records-limit-note {
+    margin: 0;
+    color: #66747a;
+    font-size: 13px;
+    line-height: 1.45;
+    font-family: Satoshi, sans-serif;
+  }
+
   // Estilos unificados para todos los clickeables (deshabilitados cuando toda la fila es clickeable)
   .intel-ip-clickable,
   .intel-hash-clickable,
@@ -405,36 +421,7 @@ main.sb {
   background-clip: padding-box;
 }
 
-// Media queries para masonry grid en móvil
-@media (max-width: 1000px) {
-  .my-masonry-grid {
-    flex-direction: column;
-    margin-left: 0;
-    width: 100%;
-  }
-
-  .my-masonry-grid_column {
-    padding-left: 0;
-    width: 100% !important;
-    margin-bottom: 1rem;
-  }
-}
-
-@media (max-width: 680px) {
-  .my-masonry-grid {
-    flex-direction: column;
-    margin-left: 0;
-    width: 100%;
-  }
-
-  .my-masonry-grid_column {
-    padding-left: 0;
-    width: 100% !important;
-    margin-bottom: 1rem;
-  }
-}
-
-@media (max-width: 600px) {
+@media (max-width: 720px) {
   .my-masonry-grid {
     flex-direction: column;
     margin-left: 0;

@@ -9,6 +9,8 @@ export interface HttpRequestOptions {
   timeout?: number;
   requestId?: string;
   requireSession?: boolean;
+  responseType?: 'json' | 'text';
+  onDownloadProgress?: (loaded: number, total: number) => void;
 }
 
 export interface HttpServiceInterface {

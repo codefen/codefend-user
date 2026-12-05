@@ -3,7 +3,7 @@ import { ScanStepType } from '@/app/constants/welcome-steps';
 import { PrimaryButton } from '@buttons/index';
 import { useGlobalFastFields } from '@/app/views/context/AppContextProvider';
 import { Link, useNavigate } from 'react-router';
-import { GlobeWebIcon, LanIcon, SparklesIcon } from '@icons';
+import { DataleakDropIcon, LanIcon, SparklesIcon } from '@icons';
 import { PageLoader } from '@/app/views/components/loaders/Loader';
 import { WelcomeFinishSkeleton } from './WelcomeFinishSkeleton';
 import Show from '@/app/views/components/Show/Show';
@@ -118,7 +118,12 @@ export const WelcomeFinish = ({
   return (
     <ModalWrapper showCloseBtn={true} type="welcome-modal-container" action={solved}>
       <div className="welcome-content welcome-content-finish">
-        <img className="logose" src={`/codefend/brand-new-${theme}.svg`} width={120} />
+        <img
+          className="logose"
+          src={`${import.meta.env.BASE_URL}codefend/brand-new-${theme}.svg`}
+          width={120}
+          alt="Codefend"
+        />
         <Show
           when={
             currentScan?.status === AUTO_SCAN_STATE.SCAN_LAUNCHED ||
@@ -315,17 +320,7 @@ export const WelcomeFinish = ({
             <div className="over">
               <div className={'card-process-header'}>
                 <div className={'card-process-header-title'}>
-                  <img
-                    src="/codefend/gota.png"
-                    alt="Drop Icon"
-                    className="codefend-text-red"
-                    style={{
-                      width: '0.8em',
-                      height: 'auto',
-                      objectFit: 'contain',
-                      marginRight: '0.2em',
-                    }}
-                  />
+                  <DataleakDropIcon className="codefend-text-red" width="1.15rem" height="1.15rem" />
                   <h3>Darkweb leaks research</h3>
                 </div>
                 <div className={'process-badge'}>

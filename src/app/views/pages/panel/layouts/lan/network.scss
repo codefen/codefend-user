@@ -87,9 +87,10 @@ main.lan {
     .network-layout {
       display: flex;
       flex-direction: column;
-      height: calc(100cqh - 70px);
-      max-height: calc(100cqh - 70px);
-      overflow: auto;
+      gap: var(--panel-soft-gap, 16px);
+      height: auto;
+      max-height: none;
+      overflow: visible;
     }
 
     // Estilos para el header personalizado con dropdown

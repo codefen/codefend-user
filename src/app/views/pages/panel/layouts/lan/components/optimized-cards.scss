@@ -126,43 +126,8 @@
   }
 }
 
-/* Optimizations for better performance */
-.network-layout {
-  /* Enable CSS containment for better performance */
-  contain: layout style;
-
-  /* Hardware acceleration */
-  transform: translateZ(0);
-  will-change: scroll-position;
-}
-
-.masonry-container {
-  /* Optimize for frequent updates */
-  contain: layout style;
-
-  /* Hardware acceleration */
-  transform: translateZ(0);
-}
-
 .masonry-column {
-  /* Prevent layout thrashing */
-  contain: layout style paint;
   min-height: 0;
-
-  /* Hardware acceleration for smooth animations */
-  transform: translateZ(0);
-}
-
-/* Card optimizations */
-.network-resource-card {
-  /* Optimize individual card rendering */
-  contain: layout style paint;
-
-  /* Prevent unnecessary repaints */
-  backface-visibility: hidden;
-
-  /* Hardware acceleration */
-  transform: translateZ(0);
 }
 
 /* Animation for loading more items */
@@ -173,19 +138,4 @@
   100% {
     transform: rotate(360deg);
   }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.network-resource-card {
-  animation: fadeIn 0.3s ease-out;
 }

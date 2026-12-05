@@ -9,6 +9,7 @@ import { useGlobalFastField } from '@/app/views/context/AppContextProvider';
 import { useOrderStore } from '@stores/orders.store';
 import { OrderSection, ResourcesTypes } from '@interfaces/order';
 import { APP_EVENT_TYPE } from '@interfaces/panel';
+import { SNS_MAX_BREACHES, limitSnsBreachRecords } from '@moduleHooks/sns/snsLimits';
 
 interface PersonInfo {
   name: string;
@@ -320,10 +321,17 @@ export const useSns = () => {
           throw customError;
         }
         const arrayOfObjects = !!data?.response?.results
-          ? Object.entries(data.response.results).map(([key, value]) => {
-              const name = key.split('_').slice(1, -2).join('_');
-              return { name, value: value as PersonInfo[] };
-            })
+          ? Object.entries(data.response.results)
+              .slice(0, SNS_MAX_BREACHES)
+              .map(([key, value]) => {
+                const name = key.split('_').slice(1, -2).join('_');
+                const records = Array.isArray(value) ? (value as PersonInfo[]) : [];
+                return {
+                  name,
+                  value: limitSnsBreachRecords(records),
+                  totalCount: records.length,
+                };
+              })
           : [];
         intelDataRef.current = arrayOfObjects;
         updateCompany(data.company);
@@ -364,10 +372,17 @@ export const useSns = () => {
           throw customError;
         }
         const arrayOfObjects = !!data?.response?.results
-          ? Object.entries(data.response.results).map(([key, value]) => {
-              const name = key.split('_').slice(1, -2).join('_');
-              return { name, value: value as PersonInfo[] };
-            })
+          ? Object.entries(data.response.results)
+              .slice(0, SNS_MAX_BREACHES)
+              .map(([key, value]) => {
+                const name = key.split('_').slice(1, -2).join('_');
+                const records = Array.isArray(value) ? (value as PersonInfo[]) : [];
+                return {
+                  name,
+                  value: limitSnsBreachRecords(records),
+                  totalCount: records.length,
+                };
+              })
           : [];
         intelDataRef.current = arrayOfObjects;
         updateCompany(data.company);

@@ -204,13 +204,47 @@ body #root > main.admin-company-page {
     background: var(--company-surface);
   }
 
-  .company-create {
+  .company-create,
+  .company-backend-endpoint,
+  .company-admin-tool,
+  .card:has(.table-title) {
     padding: var(--panel-block-inset) var(--panel-inset);
 
-    h2 { color: var(--company-ink); font-size: 17px; font-weight: 750; margin: 0; }
-    p { color: var(--company-muted); font-size: 13px; line-height: 1.4; margin: 7px 0 16px; }
-    label { display: block; color: var(--company-ink); font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    h2,
+    .table-title {
+      color: var(--company-ink);
+      font-size: 17px;
+      font-weight: 750;
+      margin: 0;
+    }
 
+    p {
+      color: var(--company-muted);
+      font-size: 13px;
+      line-height: 1.4;
+      margin: 7px 0 16px;
+    }
+
+    label {
+      display: block;
+      color: var(--company-ink);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: Satoshi, sans-serif;
+      font-size: 12px;
+      color: var(--secondary-color-100);
+    }
+
+    .form-button {
+      width: 100%;
+    }
+  }
+
+  .company-create {
     .company-create-controls {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -231,6 +265,73 @@ body #root > main.admin-company-page {
     button:focus-visible { outline: 2px solid var(--secondary-color-100) !important; outline-offset: 2px; }
     .company-create-result { color: var(--company-muted); margin-top: 14px; font-size: 13px; }
     .company-create-result pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  }
+
+  .company-backend-endpoint {
+    .backend-endpoint-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .backend-endpoint-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 0;
+      padding: 12px;
+      border: 1px solid var(--company-line);
+      border-radius: 10px;
+      background: var(--company-subtle);
+      cursor: pointer;
+
+      input {
+        margin-top: 3px;
+      }
+
+      &.is-selected,
+      &.is-active {
+        border-color: color-mix(in srgb, var(--secondary-color-50) 55%, var(--company-line));
+        background: color-mix(in srgb, var(--secondary-color-50) 8%, var(--company-surface));
+      }
+    }
+
+    .backend-endpoint-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+
+      strong {
+        color: var(--company-ink);
+        font-size: 13px;
+      }
+
+      span {
+        color: var(--secondary-color-100);
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      small {
+        color: var(--company-muted);
+        font-size: 12px;
+        line-height: 1.35;
+      }
+    }
+  }
+
+  .company-inline-link {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--secondary-color-100);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .company-world-map {

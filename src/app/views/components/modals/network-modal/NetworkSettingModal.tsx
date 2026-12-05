@@ -119,7 +119,12 @@ export const NetworkSettingModal: FC<NetworkSettingModalProps> = ({ close, isOpe
                       required
                     />
                     <datalist id="api-urls">
-                      <option value="https://api.codefend.com/index.php"></option>
+                      <option value="https://api.codefend.com/index.php">
+                        Production · api.codefend.com
+                      </option>
+                      <option value="https://api-research.codefend.com/index.php">
+                        Research / local · api-research.codefend.com
+                      </option>
                     </datalist>
                     <button
                       onClick={() => setCanEdit(currentValue => !currentValue)}

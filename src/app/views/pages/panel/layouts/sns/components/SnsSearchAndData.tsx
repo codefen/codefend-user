@@ -1,4 +1,12 @@
-import { type FC, useEffect, type ChangeEvent, type FormEvent, useState } from 'react';
+import {
+  type FC,
+  useCallback,
+  useEffect,
+  useRef,
+  type ChangeEvent,
+  type FormEvent,
+  useState,
+} from 'react';
 import { SearchBar } from '@/app/views/components/SearchBar/SearchBar';
 import Masonry from 'react-masonry-css';
 import { useSns } from '@moduleHooks/sns/useSns.ts';
@@ -12,6 +20,16 @@ import { IntelCard } from '@/app/views/pages/panel/layouts/sns/components/IntelC
 import { useLeakedData } from '@moduleHooks/sns/useLeakedData';
 import type { SearchOptions } from '@interfaces/snsTypes';
 import { AnimatePresence, motion } from 'framer-motion';
+
+const SNS_CARD_MIN_WIDTH = 300;
+const SNS_CARD_GUTTER = 12;
+const SNS_MAX_COLUMNS = 4;
+
+const columnCountForWidth = (width: number) => {
+  if (width <= 0) return 1;
+  const count = Math.floor((width + SNS_CARD_GUTTER) / (SNS_CARD_MIN_WIDTH + SNS_CARD_GUTTER));
+  return Math.min(SNS_MAX_COLUMNS, Math.max(1, count));
+};
 
 const SEARCH_OPTIONS: SearchOptions = {
   _domain: 'domain',
@@ -38,10 +56,33 @@ const SnsSearchAndData: FC<{ refetch: () => void }> = ({ refetch }) => {
     updateCompany,
   } = useSns();
   const [hasSearched, setHasSearched] = useState(false);
+  const columnObserver = useRef<ResizeObserver | null>(null);
+  const [columnCount, setColumnCount] = useState(1);
+  const resultsRef = useCallback((node: HTMLDivElement | null) => {
+    columnObserver.current?.disconnect();
+    columnObserver.current = null;
+    if (!node) return;
+
+    const applyWidth = (width: number) => {
+      const next = columnCountForWidth(width);
+      setColumnCount(current => (current === next ? current : next));
+    };
+
+    const style = getComputedStyle(node);
+    applyWidth(node.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+
+    const observer = new ResizeObserver(entries => {
+      applyWidth(entries[0]?.contentRect.width ?? 0);
+    });
+    observer.observe(node);
+    columnObserver.current = observer;
+  }, []);
   // Versión de animación para controlar transiciones solo al enviar búsqueda
   const [animVersion, setAnimVersion] = useState(0);
   const { leaked, leakedType, showModal, handleOpenLeakedModal, handleCloseLeakedModal } =
     useLeakedData();
+
+  useEffect(() => () => columnObserver.current?.disconnect(), []);
 
   useEffect(() => {
     if (!getUserdata()) return;
@@ -100,7 +141,7 @@ const SnsSearchAndData: FC<{ refetch: () => void }> = ({ refetch }) => {
       />
 
       <Show when={!isLoading} fallback={<PageLoader />}>
-        <div className="content sns-results">
+        <div className="content sns-results" ref={resultsRef}>
           <AnimatePresence mode="wait">
             {intelData.length === 0 ? (
               <motion.div
@@ -126,7 +167,7 @@ const SnsSearchAndData: FC<{ refetch: () => void }> = ({ refetch }) => {
                   <IntelCard intel={intelData[0]} onOpenLeakedModal={handleOpenLeakedModal} refetch={refetch} />
                 ) : (
                   <Masonry
-                    breakpointCols={2}
+                    breakpointCols={columnCount}
                     className="my-masonry-grid"
                     columnClassName="my-masonry-grid_column">
                     {intelData.map((intel, index) => (

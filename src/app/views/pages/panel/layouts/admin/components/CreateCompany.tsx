@@ -2,6 +2,7 @@ import { PrimaryButton } from '@/app/views/components/buttons/primary/PrimaryBut
 import { useState } from 'react';
 import { PageLoader } from '@/app/views/components/loaders/Loader';
 import { baseUrl } from '@/app/data/utils/config';
+import { getCustomBaseAPi } from '@utils/helper';
 
 export function CreateCompany({ compact = false }: { compact?: boolean }) {
   const [domain, setDomain] = useState('');
@@ -36,7 +37,7 @@ export function CreateCompany({ compact = false }: { compact?: boolean }) {
         company_id: companyId,
       });
 
-      const response = await fetch(baseUrl, {
+      const response = await fetch(getCustomBaseAPi() || baseUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',

@@ -3,7 +3,7 @@ import { ModalWrapper, StatIcon } from '../..';
 
 interface ModalTitleWrapperProps {
   children: ReactNode;
-  headerTitle: string;
+  headerTitle: ReactNode;
   type?: string;
   isActive: boolean;
   close: () => void;
