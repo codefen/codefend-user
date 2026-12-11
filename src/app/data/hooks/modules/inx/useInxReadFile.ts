@@ -150,7 +150,7 @@ export const useInxReadFile = () => {
           }
 
           if (!raw) {
-            const message = 'IntelX returned no text for this record.';
+            const message = 'in returned no text for this record.';
             setError(message);
             toast.error(message);
             setHasMore(false);
@@ -181,7 +181,7 @@ export const useInxReadFile = () => {
                   : parsed.capped
                     ? 'Read the file. The search is not in it. Showing the start of the file.'
                     : 'Read the whole file. Scroll to move through the loaded lines.'
-                : 'This file is larger than 4 MB, so only the start was loaded. IntelX cannot seek to the match.'
+                : 'This file is larger than 4 MB, so only the start was loaded. in cannot seek to the match.'
           );
           apiSyncedRef.current = true;
           nextOffsetRef.current = parsed.lines.length;

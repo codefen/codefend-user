@@ -238,7 +238,7 @@ const InxFullPreviewModal = ({
                   ? `${matchIndexes.length.toLocaleString()} loaded ${matchIndexes.length === 1 ? 'line contains' : 'lines contain'} “${activeTerm}”`
                   : readMode === 'full'
                     ? `“${activeTerm}” is not in this file.`
-                    : `“${activeTerm}” is not in the loaded lines. IntelX cannot seek into a larger file.`}
+                    : `“${activeTerm}” is not in the loaded lines. in cannot seek into a larger file.`}
               </span>
             ) : null}
             {matchIndexes.length > 1 ? (

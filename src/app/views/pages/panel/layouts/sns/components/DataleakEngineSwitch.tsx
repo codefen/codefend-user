@@ -12,14 +12,14 @@ interface DataleakEngineSwitchProps {
 const ENGINES: { id: DataleakEngine; label: string; hint: string; icon: ReactNode }[] = [
   {
     id: 'sns',
-    label: 'Breach DB',
+    label: 'sn',
     hint: 'Credential and identity leaks',
     icon: <DataleakDropIcon />,
   },
   {
     id: 'inx',
-    label: 'Intelligence',
-    hint: 'IntelX open-source intelligence',
+    label: 'in',
+    hint: 'File and record search',
     icon: <InxIcon />,
   },
 ];
